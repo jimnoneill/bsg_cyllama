@@ -1,0 +1,81 @@
+# BSG CyLlama Default Configuration
+# ==================================
+# Copy this file and modify for your training runs.
+
+# Model Configuration
+model_name: "meta-llama/Llama-3.2-1B-Instruct"
+sbert_model_name: "thenlper/gte-large"
+
+# Data Paths (REQUIRED - set these for your setup)
+training_targets_file: ""  # Path to training targets TSV
+source_data_file: ""       # Path to source documents TSV
+output_dir: "./output"
+cache_dir: "./embedding_cache"
+
+# Training Hyperparameters
+batch_size: 2
+gradient_accumulation_steps: 8
+epochs: 20
+warmup_ratio: 0.1
+weight_decay: 0.06
+max_grad_norm: 5.0
+
+# Learning Rate Schedule
+learning_rate: 8e-5      # Initial LR (breakthrough phase)
+fine_tune_lr: 3e-5       # Fine-tune phase LR
+final_lr: 1.2e-5         # Convergence phase LR
+
+# Phase Transition Thresholds
+breakthrough_threshold: 1.1    # Loss threshold to exit breakthrough
+convergence_threshold: 0.95    # Loss threshold to enter convergence
+
+# LoRA Configuration
+lora_rank: 128
+lora_alpha: 256
+lora_dropout: 0.05
+lora_target_modules:
+  - q_proj
+  - v_proj
+  - k_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+
+# Prompt Generator
+prompt_length: 24
+
+# Sequence Lengths
+max_length_summary: 640
+max_length_generation: 600
+
+# Optimizer
+beta1: 0.9
+beta2: 0.98
+
+# Early Stopping
+early_stopping_patience: 12       # Set to 999 to disable
+early_stopping_min_delta: 0.0008
+
+# Evaluation
+eval_samples: 25
+
+# Data Validation
+min_summary_length: 30
+max_summary_length: 1200
+
+# Generation Parameters (pure sampling)
+generation_temperature: 0.7
+generation_top_p: 0.9
+generation_top_k: 50
+generation_repetition_penalty: 1.1
+generation_min_new_tokens: 250
+generation_no_repeat_ngram_size: 4
+
+# GPU Memory (adjust for your setup)
+max_memory_gpu0: "10GB"
+max_memory_gpu1: "22GB"
+
+# Feature Flags
+use_keywords: false  # Set true to include keywords in embeddings
+
